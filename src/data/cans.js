@@ -327,7 +327,7 @@ export const cans = [
     name: 'Electric Blue',
     flavor: '',
     image: './can-photos/electric_blue.webp',
-    collected: false,
+    collected: true,
   },
   {
     id: 'Orange Dreamsicle',
@@ -362,7 +362,7 @@ export const cans = [
     name: 'Ultra Red White Blue Razz',
     flavor: '',
     image: './can-photos/ultra_red_white_blue_razz.webp',
-    collected: false,
+    collected: true,
   },
   {
     id: 'Ultra Blue Hawaiian',
@@ -474,6 +474,6 @@ export const cans = [
     name: 'Ultra Citron',
     flavor: '',
     image: './can-photos/ultra_citron.png',
-    collected: false,
+    collected: true,
   },
 ]

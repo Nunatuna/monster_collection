@@ -11,7 +11,9 @@ export default function App() {
   const visibleCans = useMemo(() => {
     if (filter === 'collected') return cans.filter((c) => c.collected)
     if (filter === 'missing') return cans.filter((c) => !c.collected)
-    return cans
+    // "All" view: collected cans first, then the ones still missing.
+    // Each group keeps its original order from cans.js.
+    return [...cans.filter((c) => c.collected), ...cans.filter((c) => !c.collected)]
   }, [filter])
 
   return (
