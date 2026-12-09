@@ -397,7 +397,7 @@ export const cans = [
     name: 'Java Loca Moca',
     flavor: '',
     image: './can-photos/java_loca_moca.webp',
-    collected: false,
+    collected: true,
   },
   {
     id: 'Java Salted Caramel',
@@ -418,7 +418,7 @@ export const cans = [
     name: 'Java Irish Créme',
     flavor: '',
     image: './can-photos/java_irish_creme.webp',
-    collected: false,
+    collected: true,
   },
   {
     id: 'Killer Brew Loca Moca',
