@@ -1,79 +1,103 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import CanCard from './components/CanCard.jsx'
+import Stars from './components/Stars.jsx'
 import { cans } from './data/cans.js'
+import { useRatings } from './data/useRatings.js'
 import './App.css'
 
+const collected = cans.filter((c) => c.collected)
+const missing = cans.filter((c) => !c.collected)
+
+const VIEWS = {
+  all: { label: 'All', list: [...collected, ...missing] },
+  collected: { label: 'Collected', list: collected },
+  missing: { label: 'Not yet', list: missing },
+}
+
 export default function App() {
-  const [filter, setFilter] = useState('all') // all | collected | missing
-  const [expandedId, setExpandedId] = useState(null)
+  const [filter, setFilter] = useState('all')
+  const [openCan, setOpenCan] = useState(null)
+  const [copyStatus, setCopyStatus] = useState('Copy ratings')
+  const { ratings, rate } = useRatings()
+  const dialog = useRef(null)
 
-  const collectedCount = cans.filter((c) => c.collected).length
+  useEffect(() => {
+    if (openCan) dialog.current.showModal()
+  }, [openCan])
 
-  const visibleCans = useMemo(() => {
-    if (filter === 'collected') return cans.filter((c) => c.collected)
-    if (filter === 'missing') return cans.filter((c) => !c.collected)
-    // "All" view: collected cans first, then the ones still missing.
-    // Each group keeps its original order from cans.js.
-    return [...cans.filter((c) => c.collected), ...cans.filter((c) => !c.collected)]
-  }, [filter])
-
-  function handleToggle(id) {
-    setExpandedId((current) => (current === id ? null : id))
+  async function copyRatings() {
+    const rated = Object.fromEntries(Object.entries(ratings).filter(([, n]) => n > 0))
+    try {
+      await navigator.clipboard.writeText(`export const ratings = ${JSON.stringify(rated, null, 2)}\n`)
+      setCopyStatus('Ratings copied')
+    } catch {
+      setCopyStatus('Copying failed')
+    }
+    setTimeout(() => setCopyStatus('Copy ratings'), 2000)
   }
 
   return (
-    <div className="app">
+    <main className="app">
       <header className="app__header">
-        <p className="app__eyebrow">PERSONAL STASH / TRACKER</p>
         <h1 className="app__title">Can Collection</h1>
-        <div className="app__meter">
-          <span className="app__meter-count">{String(collectedCount).padStart(2, '0')}</span>
-          <span className="app__meter-label">
-            can{collectedCount === 1 ? '' : 's'} collected
-          </span>
-        </div>
+        <p className="app__count">
+          {collected.length} of {cans.length} collected
+        </p>
+        <progress className="app__progress" value={collected.length} max={cans.length} aria-label="Collection progress" />
       </header>
 
-      <div className="app__filters" role="tablist" aria-label="Filter cans">
-        {[
-          { key: 'all', label: 'All' },
-          { key: 'collected', label: 'Collected' },
-          { key: 'missing', label: 'Not yet' },
-        ].map((f) => (
+      <nav className="app__filters" aria-label="Filter cans">
+        {Object.entries(VIEWS).map(([key, view]) => (
           <button
-            key={f.key}
-            role="tab"
-            aria-selected={filter === f.key}
-            className={`app__filter ${filter === f.key ? 'is-active' : ''}`}
-            onClick={() => {
-              setFilter(f.key)
-              setExpandedId(null)
-            }}
+            key={key}
+            type="button"
+            className="app__filter"
+            aria-pressed={filter === key}
+            onClick={() => setFilter(key)}
           >
-            {f.label}
+            {view.label} <span>{view.list.length}</span>
           </button>
         ))}
-      </div>
+      </nav>
 
-      {visibleCans.length === 0 ? (
-        <div className="app__empty">
-          <p>Nothing here yet. Add one in src/data/cans.js.</p>
-        </div>
+      {VIEWS[filter].list.length === 0 ? (
+        <p className="app__empty">No cans in this view.</p>
       ) : (
         <div className="app__grid">
-          {visibleCans.map((can) => (
+          {VIEWS[filter].list.map((can) => (
             <CanCard
               key={can.id}
-              name={can.name}
-              flavor={can.flavor}
-              image={can.image}
-              collected={can.collected}
-              expanded={expandedId === can.id}
-              onToggle={() => handleToggle(can.id)}
+              {...can}
+              rating={ratings[can.id]}
+              onRate={(n) => rate(can.id, n)}
+              onOpen={() => setOpenCan(can)}
             />
           ))}
         </div>
       )}
-    </div>
+
+      <footer className="app__footer">
+        <button type="button" onClick={copyRatings}>{copyStatus}</button>
+      </footer>
+
+      <dialog
+        ref={dialog}
+        className="viewer"
+        aria-label={openCan?.name}
+        onClose={() => setOpenCan(null)}
+        onClick={(e) => e.target === e.currentTarget && e.currentTarget.close()}
+      >
+        {openCan && (
+          <div className="viewer__body">
+            <img src={openCan.image} alt={openCan.name} />
+            <h2>{openCan.name}</h2>
+            <Stars name={openCan.name} value={ratings[openCan.id]} onRate={(n) => rate(openCan.id, n)} />
+            <button type="button" className="viewer__close" onClick={() => dialog.current.close()}>
+              Close
+            </button>
+          </div>
+        )}
+      </dialog>
+    </main>
   )
 }

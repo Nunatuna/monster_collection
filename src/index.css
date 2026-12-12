@@ -1,41 +1,29 @@
 :root {
-  --bg: #0a0c08;
-  --bg-scratch: #0e120a;
-  --surface: #14180f;
-  --surface-raised: #1b2113;
-  --border: #2a331c;
-  --accent: #b6ff00;
-  --accent-dim: #7a9e1f;
-  --ink: #f3f6ec;
-  --ink-dim: #9aa38a;
-  --stamp: #ff4d2e;
+  color-scheme: light dark;
+  --bg: #ffffff;
+  --tile: #f2f3f4;
+  --ink: #16181a;
+  --muted: #6d7278;
+}
 
-  --font-display: 'Archivo Black', sans-serif;
-  --font-label: 'Barlow Condensed', sans-serif;
-  --font-body: 'Inter', sans-serif;
-  --font-mono: 'JetBrains Mono', monospace;
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111214;
+    --tile: #1b1d20;
+    --ink: #f1f2f3;
+    --muted: #8d939a;
+  }
 }
 
 * {
   box-sizing: border-box;
 }
 
-html,
 body {
   margin: 0;
-  padding: 0;
-}
-
-body {
   background: var(--bg);
-  background-image:
-    linear-gradient(135deg, transparent 48%, rgba(182, 255, 0, 0.025) 49%, rgba(182, 255, 0, 0.025) 51%, transparent 52%),
-    linear-gradient(135deg, transparent 48%, rgba(182, 255, 0, 0.025) 49%, rgba(182, 255, 0, 0.025) 51%, transparent 52%);
-  background-size: 140px 140px, 140px 140px;
-  background-position: 0 0, 70px 70px;
   color: var(--ink);
-  font-family: var(--font-body);
-  min-height: 100vh;
+  font-family: 'Figtree', system-ui, sans-serif;
 }
 
 button {
@@ -43,14 +31,12 @@ button {
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--ink);
   outline-offset: 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {
   * {
-    animation-duration: 0.001ms !important;
-    animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
   }
 }

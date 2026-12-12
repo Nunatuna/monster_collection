@@ -330,7 +330,7 @@ export const cans = [
     collected: true,
   },
   {
-    id: 'Orange Dreamsicle',
+    id: 'Orange Dreamsicle 2',
     name: 'Orange Dreamsicle',
     flavor: '',
     image: './can-photos/orange_dreamsicle2.webp',
