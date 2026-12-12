@@ -313,7 +313,7 @@ export const cans = [
     name: 'Strawberry Shot',
     flavor: '',
     image: './can-photos/og_strawberry_shot.webp',
-    collected: false,
+    collected: true,
   },
   {
     id: 'Strawberry Shot Zero',
@@ -463,7 +463,7 @@ export const cans = [
     collected: false,
   },
   {
-    id: 'White Tea',
+    id: 'Dragon Tea White Tea',
     name: 'White Tea',
     flavor: '',
     image: './can-photos/white_tea.png',
@@ -474,6 +474,13 @@ export const cans = [
     name: 'Ultra Citron',
     flavor: '',
     image: './can-photos/ultra_citron.png',
+    collected: true,
+  },
+  {
+    id: 'Dragon Ice Tea Lemon',
+    name: 'Ultra Citron',
+    flavor: '',
+    image: './can-photos/dragon_ice_tea_lemon.webp',
     collected: true,
   },
 ]
