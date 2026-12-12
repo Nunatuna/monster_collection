@@ -77,7 +77,7 @@ export default function App() {
       )}
 
       <footer className="app__footer">
-        <button type="button" onClick={copyRatings}>{copyStatus}</button>
+        {/* <button type="button" onClick={copyRatings}>{copyStatus}</button> */}
       </footer>
 
       <dialog
